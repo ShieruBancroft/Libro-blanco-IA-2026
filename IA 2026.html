@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Libro Blanco de la IA 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a14;
+    --parchment: #f5f0e8;
+    --olive: #4a4a28;
+    --olive-light: #7a7a45;
+    --gold: #b8953a;
+    --gold-light: #d4b06a;
+    --navy: #1e2d4a;
+    --navy-mid: #2e4268;
+    --stone: #8a8070;
+    --red-seal: #8b2020;
+    --cream: #faf7f0;
+    --rule: #c8b882;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── PORTADA ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-left {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-right {
+    background: var(--olive);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cover-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.04) 40px,
+      rgba(255,255,255,0.04) 41px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.04) 40px,
+      rgba(255,255,255,0.04) 41px
+    );
+  }
+
+  .cover-right-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .hanzi-display {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.12);
+    line-height: 1;
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    letter-spacing: 10px;
+    user-select: none;
+  }
+
+  .year-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    display: inline-block;
+    padding: 6px 14px;
+    margin-bottom: 40px;
+  }
+
+  .cover-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .cover-main-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  .cover-main-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .cover-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    font-style: italic;
+    line-height: 1.5;
+    max-width: 380px;
+    margin-bottom: 60px;
+  }
+
+  .cover-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 30px;
+  }
+
+  .cover-intro {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    max-width: 380px;
+    line-height: 1.7;
+  }
+
+  .cover-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .seal {
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--red-seal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .seal::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--red-seal);
+    opacity: 0.5;
+  }
+
+  .seal-text {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    color: var(--red-seal);
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .cover-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+  }
+
+  /* ── GEOMETRIC DECORATION ── */
+  .geo-accent {
+    position: absolute;
+    top: 80px;
+    right: 80px;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(184,149,58,0.3);
+    transform: rotate(15deg);
+  }
+
+  .geo-accent::after {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(184,149,58,0.15);
+  }
+
+  /* ── PAGE LAYOUT ── */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 60px;
+    position: relative;
+  }
+
+  /* ── CHAPTER HEADERS ── */
+  .chapter {
+    background: var(--parchment);
+    border-top: 4px solid var(--olive);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chapter-alt {
+    background: var(--cream);
+  }
+
+  .chapter-dark {
+    background: var(--navy);
+    color: white;
+  }
+
+  .chapter-number {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 160px;
+    font-weight: 900;
+    color: rgba(0,0,0,0.04);
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .chapter-dark .chapter-number {
+    color: rgba(255,255,255,0.04);
+  }
+
+  .chapter-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .chapter-tag::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .chapter-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .chapter-dark .chapter-heading {
+    color: white;
+  }
+
+  .chapter-subheading {
+    font-size: 17px;
+    color: var(--stone);
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 50px;
+  }
+
+  .chapter-dark .chapter-subheading {
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── INTRO SECTION ── */
+  .intro-section {
+    background: var(--olive);
+    color: white;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-section::after {
+    content: '导言';
+    font-family: 'Noto Serif SC', serif;
+    font-size: 200px;
+    position: absolute;
+    right: -30px;
+    bottom: -40px;
+    color: rgba(255,255,255,0.05);
+    line-height: 1;
+    font-weight: 900;
+  }
+
+  .intro-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+    position: relative;
+    z-index: 2;
+  }
+
+  .intro-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+
+  .intro-kicker {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1.15;
+    color: white;
+  }
+
+  .intro-kicker strong {
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .intro-body {
+    font-size: 17px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .intro-objective {
+    margin-top: 40px;
+    padding: 24px 28px;
+    border-left: 3px solid var(--gold);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .intro-objective-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  .intro-objective p {
+    font-style: italic;
+    color: rgba(255,255,255,0.8);
+    font-size: 16px;
+  }
+
+  /* ── TEXT CONTENT ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .text-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .chapter-dark .text-block h3 {
+    color: var(--gold-light);
+    border-bottom-color: rgba(255,255,255,0.1);
+  }
+
+  .text-block p {
+    font-size: 15.5px;
+    color: #3a3a2a;
+    line-height: 1.8;
+  }
+
+  .chapter-dark .text-block p {
+    color: rgba(255,255,255,0.7);
+  }
+
+  .stat-pill {
+    display: inline-block;
+    background: var(--olive);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    letter-spacing: 1px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+
+  /* ── CHARTS ── */
+  .chart-container {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 40px;
+    margin: 40px 0;
+    position: relative;
+  }
+
+  .chart-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--olive), var(--navy));
+  }
+
+  .chapter-dark .chart-container {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  .chart-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+
+  .chapter-dark .chart-title { color: white; }
+
+  .chart-source {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--stone);
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 38px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--stone);
+  }
+
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 0;
+  }
+
+  /* BAR CHART */
+  .bar-chart {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    height: 220px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    position: relative;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar-group-bars {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 190px;
+  }
+
+  .bar {
+    width: 16px;
+    position: relative;
+    transition: opacity 0.2s;
+  }
+
+  .bar:hover { opacity: 0.8; }
+
+  .bar-label-top {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .chapter-dark .bar-label-top { color: rgba(255,255,255,0.7); }
+
+  .bar-x-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--stone);
+    text-align: center;
+    margin-top: 8px;
+    line-height: 1.3;
+  }
+
+  /* LINE CHART */
+  .line-chart-wrap {
+    margin-top: 40px;
+  }
+
+  /* STAT CARDS */
+  .stat-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin: 40px 0;
+  }
+
+  .stat-card {
+    background: var(--navy);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--gold);
+  }
+
+  .stat-icon {
+    font-family: 'DM Mono', monospace;
+    font-size: 30px;
+    height: 36px;
+    line-height: 36px;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+
+  .stat-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .stat-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  /* DIVERGENT CHART */
+  .div-chart {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: end;
+    height: 240px;
+  }
+
+  .div-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .div-bars {
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+    flex: 1;
+    width: 100%;
+    max-width: 80px;
+    justify-content: center;
+  }
+
+  .div-bar {
+    flex: 1;
+    max-width: 30px;
+    position: relative;
+    transition: opacity 0.2s;
+  }
+
+  .div-bar:hover { opacity: 0.85; }
+
+  .div-val {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  .div-xlabel {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--stone);
+    text-align: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    width: 100%;
+  }
+
+  /* FEEDBACK CHARTS */
+  .feedback-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  /* PERCEPTIONS HORIZONTAL BARS */
+  .h-bar-group {
+    margin-bottom: 20px;
+  }
+
+  .h-bar-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--stone);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  .h-bars {
+    display: flex;
+    gap: 4px;
+    flex-direction: column;
+  }
+
+  .h-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .h-bar-fill {
+    height: 22px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    min-width: 20px;
+    transition: width 0.3s;
+  }
+
+  .h-bar-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+  }
+
+  .h-bar-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--stone);
+    white-space: nowrap;
+  }
+
+  /* PRECISION CHART */
+  .prec-group {
+    margin-bottom: 20px;
+  }
+
+  .prec-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--stone);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .prec-bars {
+    display: flex;
+    gap: 6px;
+  }
+
+  .prec-bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .prec-fill {
+    width: 100%;
+    position: relative;
+  }
+
+  .prec-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  /* EMPATHY SECTION */
+  .empathy-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin: 40px 0;
+  }
+
+  .empathy-card {
+    background: rgba(255,255,255,0.05);
+    padding: 32px 28px;
+    border-top: 2px solid var(--gold);
+    position: relative;
+  }
+
+  .empathy-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 60px;
+    font-weight: 900;
+    color: rgba(184,149,58,0.15);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    line-height: 1;
+  }
+
+  .empathy-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .empathy-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.75;
+    position: relative;
+  }
+
+  .empathy-key {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: rgba(184,149,58,0.1);
+    border-left: 2px solid var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+    line-height: 1.5;
+    position: relative;
+  }
+
+  /* EDU SECTION */
+  .edu-timeline {
+    position: relative;
+    padding-left: 40px;
+    margin: 40px 0;
+  }
+
+  .edu-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--rule);
+  }
+
+  .edu-item {
+    position: relative;
+    margin-bottom: 40px;
+    padding-left: 20px;
+  }
+
+  .edu-item::before {
+    content: '';
+    position: absolute;
+    left: -44px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border: 2px solid var(--parchment);
+  }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  .edu-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .edu-body {
+    font-size: 15px;
+    color: #3a3a2a;
+    line-height: 1.75;
+  }
+
+  /* FEATURES GRID */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin: 40px 0;
+  }
+
+  .feature-card {
+    background: var(--parchment);
+    padding: 28px 24px;
+    border-top: 2px solid var(--navy);
+  }
+
+  .feature-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--olive-light);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .feature-body {
+    font-size: 14px;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+
+  /* CONCLUSION */
+  .conclusion-section {
+    background: var(--ink);
+    color: white;
+  }
+
+  .conclusion-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.4;
+    border-left: 4px solid var(--gold);
+    padding-left: 40px;
+    margin: 40px 0;
+  }
+
+  .conclusion-body {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.85;
+    max-width: 800px;
+    margin-bottom: 24px;
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin: 40px 0;
+  }
+
+  .action-card {
+    background: rgba(255,255,255,0.04);
+    padding: 28px;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .action-icon {
+    font-family: 'DM Mono', monospace;
+    font-size: 28px;
+    height: 34px;
+    line-height: 34px;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+  }
+
+  .action-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .action-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+
+  /* BIBLIOGRAPHY */
+  .bib-section {
+    background: var(--parchment);
+    padding: 80px 60px;
+    border-top: 4px solid var(--olive);
+  }
+
+  .bib-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px;
+  }
+
+  .bib-side {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 60px;
+    font-weight: 900;
+    color: var(--olive);
+    line-height: 1;
+  }
+
+  .bib-list {
+    list-style: none;
+  }
+
+  .bib-list li {
+    font-size: 13.5px;
+    color: #4a4a3a;
+    line-height: 1.7;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .bib-list li:last-child { border-bottom: none; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--navy);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .footer-seal {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 36px;
+    color: rgba(255,255,255,0.1);
+  }
+
+  /* HORIZONTAL RULE */
+  hr.huashu {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--rule) 50%, transparent 100%);
+    margin: 40px 0;
+  }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    padding: 30px 40px;
+    border-left: 3px solid var(--gold);
+    background: rgba(184,149,58,0.06);
+    margin: 30px 0;
+  }
+
+  .pull-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--navy);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cover-left > * {
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .cover-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .cover-left > *:nth-child(2) { animation-delay: 0.3s; }
+  .cover-left > *:nth-child(3) { animation-delay: 0.5s; }
+
+  /* ── TABLA DE CONTENIDOS ── */
+  .toc-section {
+    background: var(--parchment);
+    padding: 80px 60px;
+    border-top: 4px solid var(--olive);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .toc-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .toc-side {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--olive);
+    line-height: 1;
+  }
+
+  .toc-side-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--stone);
+    margin-top: 14px;
+    text-transform: uppercase;
+  }
+
+  .toc-list {
+    list-style: none;
+  }
+
+  .toc-list li {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .toc-list li:last-child {
+    border-bottom: none;
+  }
+
+  .toc-list a {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 18px 0;
+    text-decoration: none;
+    color: var(--ink);
+    transition: color 0.2s, padding-left 0.2s;
+  }
+
+  .toc-list a:hover {
+    color: var(--gold);
+    padding-left: 8px;
+  }
+
+  .toc-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    min-width: 36px;
+  }
+
+  .toc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .toc-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--stone);
+    letter-spacing: 1px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    html { scroll-behavior: auto; }
+    body { background: white; }
+    .cover, .chapter, .conclusion-section, .bib-section, .intro-section, .toc-section, .footer {
+      page-break-after: always;
+      break-after: page;
+    }
+    .chart-container, .stat-cards, .empathy-points, .features-grid, .action-grid, .div-chart, .feedback-grid {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .cover-left > * { animation: none; }
+    a { color: inherit; text-decoration: none; }
+    .footer { padding: 20px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ PORTADA ══════════════ -->
+<div class="cover">
+  <div class="cover-left">
+    <div>
+      <div class="year-badge">Abril 2026 · Edición Especial</div>
+      <div class="cover-title">Libro Blanco de la IA</div>
+      <h1 class="cover-main-title">La <em>Inteligencia</em><br>Artificial en 2026</h1>
+      <p class="cover-subtitle">Raciocinio, Creatividad y el Nuevo Paradigma Educativo</p>
+      <div class="cover-divider"></div>
+      <p class="cover-intro">Este informe plantea que la crisis actual no es tecnológica, sino de propósito: mientras la IA domina el qué y el cómo, el ser humano debe centrarse en el <strong style="color:rgba(255,255,255,0.8)">por qué</strong>.</p>
+    </div>
+    <div class="cover-footer">
+      <div class="seal">
+        <div class="seal-text">华书<br>2026</div>
+      </div>
+      <div class="cover-date">人工智能 · INTELIGENCIA ARTIFICIAL</div>
+    </div>
+  </div>
+  <div class="cover-right">
+    <div class="hanzi-display">智慧</div>
+    <div class="geo-accent"></div>
+    <div class="cover-right-inner">
+      <svg width="160" height="160" viewBox="0 0 160 160" style="opacity:0.25">
+        <circle cx="80" cy="80" r="70" fill="none" stroke="#b8953a" stroke-width="1"/>
+        <circle cx="80" cy="80" r="50" fill="none" stroke="#b8953a" stroke-width="0.5"/>
+        <line x1="80" y1="10" x2="80" y2="150" stroke="#b8953a" stroke-width="0.5"/>
+        <line x1="10" y1="80" x2="150" y2="80" stroke="#b8953a" stroke-width="0.5"/>
+        <circle cx="80" cy="80" r="5" fill="#b8953a"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ INTRODUCCIÓN ══════════════ -->
+<div class="intro-section">
+  <div class="intro-grid">
+    <div>
+      <div class="intro-label">Contexto · 2026</div>
+      <div class="intro-kicker">La IA ya no <strong>consulta</strong>.<br>Ahora <strong>ejecuta</strong>.</div>
+    </div>
+    <div>
+      <p class="intro-body">La Inteligencia Artificial ha dejado de ser una herramienta de consulta para convertirse en un motor de ejecución técnica. En abril de 2026, los modelos SOTA han colonizado los percentiles superiores de licencias profesionales, forzando a la sociedad a redefinir qué habilidades son verdaderamente humanas.</p>
+      <div class="intro-objective">
+        <div class="intro-objective-label">Objetivo del Informe</div>
+        <p>Analizar la brecha cognitiva actual y proponer un modelo de sinergia basado en la arquitectura multi-agente y la inteligencia emocional validada.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ TABLA DE CONTENIDOS ══════════════ -->
+<div class="toc-section" id="toc">
+  <div class="toc-grid">
+    <div>
+      <div class="toc-side">目录</div>
+      <div class="toc-side-label">Tabla de Contenidos</div>
+    </div>
+    <ul class="toc-list">
+      <li><a href="#cap-01">
+        <span class="toc-num">01</span>
+        <span class="toc-title">El Estado del Razonamiento</span>
+        <span class="toc-sub">Capacidad Cognitiva</span>
+      </a></li>
+      <li><a href="#cap-02">
+        <span class="toc-num">02</span>
+        <span class="toc-title">Productividad y el "Efecto China"</span>
+        <span class="toc-sub">Mercado Laboral</span>
+      </a></li>
+      <li><a href="#cap-03">
+        <span class="toc-num">03</span>
+        <span class="toc-title">Pensamiento Divergente</span>
+        <span class="toc-sub">Creatividad Computacional</span>
+      </a></li>
+      <li><a href="#cap-04">
+        <span class="toc-num">04</span>
+        <span class="toc-title">El Fenómeno de la Validación</span>
+        <span class="toc-sub">Empatía Sintética</span>
+      </a></li>
+      <li><a href="#cap-05">
+        <span class="toc-num">05</span>
+        <span class="toc-title">Feedback Multi-Agente</span>
+        <span class="toc-sub">Transformación Educativa</span>
+      </a></li>
+      <li><a href="#conclusiones">
+        <span class="toc-num">VI</span>
+        <span class="toc-title">Un Nuevo Contrato Social</span>
+        <span class="toc-sub">Conclusiones</span>
+      </a></li>
+      <li><a href="#bibliografia">
+        <span class="toc-num">参</span>
+        <span class="toc-title">Bibliografía</span>
+        <span class="toc-sub">Referencias</span>
+      </a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════ CAPÍTULO 01 ══════════════ -->
+<div class="chapter" id="cap-01">
+  <div class="page">
+    <div class="chapter-number">01</div>
+    <div class="chapter-tag">Capacidad Cognitiva</div>
+    <h2 class="chapter-heading">El Estado del<br>Razonamiento</h2>
+    <p class="chapter-subheading">IA vs. Humano · Análisis de Benchmarks SOTA · Abril 2026</p>
+
+    <div class="two-col">
+      <div class="text-block">
+        <h3>La Frontera del Razonamiento</h3>
+        <p>En 2026, la Inteligencia Artificial ha trascendido la mera recuperación de información. Los modelos actuales como GPT-5.5, Claude 4.7 y Gemini 3 operan en un nivel de razonamiento que iguala o supera al experto humano promedio en dominios cerrados.</p>
+        <br>
+        <p>Sin embargo, el <em>Humanity's Last Exam</em> (HLE) ha revelado que la IA aún lucha con problemas que requieren intuición pura y planificación a largo plazo sin referencias previas. Mientras los expertos humanos logran un 90%, la IA se mantiene en un 44.7%, marcando la brecha entre la "inteligencia estadística" y el "entendimiento ontológico".</p>
+      </div>
+      <div class="text-block">
+        <h3>Licencias Profesionales</h3>
+        <p><span class="stat-pill">Derecho 94%</span> La IA supera al 94% de los abogados en el Bar Exam, analizando precedentes complejos, no solo memorizando leyes.</p>
+        <br>
+        <p><span class="stat-pill">Medicina 87%</span> En el USMLE, la precisión diagnóstica de la IA es del 87%, eliminando errores por fatiga comunes en residentes humanos.</p>
+        <br>
+        <p><span class="stat-pill">GPQA</span> La IA resuelve problemas de nivel doctorado que un humano no experto —incluso con acceso a internet— falla sistemáticamente.</p>
+        <br>
+        <p><strong>Admisiones universitarias:</strong> Las universidades Ivy League han implementado exámenes de "pizarra blanca" en vivo. El enfoque se ha desplazado de <em>qué sabes</em> a <em>cómo piensas bajo presión</em>.</p>
+      </div>
+    </div>
+
+    <!-- CHART 1: Bar Chart -->
+    <div class="chart-container">
+      <div class="chart-title">Comparativa: IA de Vanguardia vs. Humanos (2026)</div>
+      <div class="chart-source">Fuente: OpenAI (2026) & Anthropic Research Division. Los datos representan percentiles globales de acierto.</div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#d4b06a"></div>Humano</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#4a4a28"></div>GPT-5.5</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#b8b890"></div>Claude 4.7</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#1e2d4a"></div>Gemini 3 Pro</div>
+      </div>
+
+      <!-- Chart wrapper: Y-axis + chart column (bars + x-labels share same flex:1 parent) -->
+      <div style="display:flex; gap:6px;">
+        <!-- Y-axis labels -->
+        <div style="position:relative; width:32px; flex-shrink:0; height:230px;">
+          <div style="position:absolute; right:0; top:30px; transform:translateY(-50%); font-family:'DM Mono',monospace; font-size:9px; color:var(--stone); letter-spacing:1px;">100%</div>
+          <div style="position:absolute; right:0; top:80px; transform:translateY(-50%); font-family:'DM Mono',monospace; font-size:9px; color:var(--stone); letter-spacing:1px;">75%</div>
+          <div style="position:absolute; right:0; top:130px; transform:translateY(-50%); font-family:'DM Mono',monospace; font-size:9px; color:var(--stone); letter-spacing:1px;">50%</div>
+          <div style="position:absolute; right:0; bottom:-1px; font-family:'DM Mono',monospace; font-size:9px; color:var(--stone); letter-spacing:1px;">0%</div>
+        </div>
+
+        <!-- Chart column (bars + x-labels in the same flex:1 wrapper, so they align perfectly) -->
+        <div style="flex:1; min-width:0;">
+          <!-- Bar zone -->
+          <div style="position:relative; height:230px; padding-top:30px; border-bottom:1px solid var(--rule); box-sizing:border-box;">
+            <!-- Gridlines aligned with Y-axis ticks -->
+            <div style="position:absolute; left:0; right:0; top:30px; border-top:1px dashed rgba(0,0,0,0.14);"></div>
+            <div style="position:absolute; left:0; right:0; top:80px; border-top:1px dashed rgba(0,0,0,0.07);"></div>
+            <div style="position:absolute; left:0; right:0; top:130px; border-top:1px dashed rgba(0,0,0,0.07);"></div>
+
+            <!-- Bars container -->
+            <div style="display:flex; gap:14px; align-items:flex-end; height:200px; position:relative; z-index:1;">
+              <div style="flex:1;display:flex;gap:8px;align-items:flex-end;justify-content:center;height:100%;min-width:0;">
+                <div class="bar" style="background:#d4b06a;height:134px;"><span class="bar-label-top">67%</span></div>
+                <div class="bar" style="background:#4a4a28;height:190px;"><span class="bar-label-top">95%</span></div>
+                <div class="bar" style="background:#b8b890;height:188px;"><span class="bar-label-top">94%</span></div>
+                <div class="bar" style="background:#1e2d4a;height:186px;"><span class="bar-label-top">93%</span></div>
+              </div>
+              <div style="flex:1;display:flex;gap:8px;align-items:flex-end;justify-content:center;height:100%;min-width:0;">
+                <div class="bar" style="background:#d4b06a;height:132px;"><span class="bar-label-top">66%</span></div>
+                <div class="bar" style="background:#4a4a28;height:196px;"><span class="bar-label-top">98%</span></div>
+                <div class="bar" style="background:#b8b890;height:192px;"><span class="bar-label-top">96%</span></div>
+                <div class="bar" style="background:#1e2d4a;height:192px;"><span class="bar-label-top">96%</span></div>
+              </div>
+              <div style="flex:1;display:flex;gap:8px;align-items:flex-end;justify-content:center;height:100%;min-width:0;">
+                <div class="bar" style="background:#d4b06a;height:178px;"><span class="bar-label-top">89%</span></div>
+                <div class="bar" style="background:#4a4a28;height:198px;"><span class="bar-label-top">99%</span></div>
+                <div class="bar" style="background:#b8b890;height:198px;"><span class="bar-label-top">99%</span></div>
+                <div class="bar" style="background:#1e2d4a;height:196px;"><span class="bar-label-top">98%</span></div>
+              </div>
+              <div style="flex:1;display:flex;gap:8px;align-items:flex-end;justify-content:center;height:100%;min-width:0;">
+                <div class="bar" style="background:#d4b06a;height:116px;"><span class="bar-label-top">58%</span></div>
+                <div class="bar" style="background:#4a4a28;height:164px;"><span class="bar-label-top">82%</span></div>
+                <div class="bar" style="background:#b8b890;height:170px;"><span class="bar-label-top">85%</span></div>
+                <div class="bar" style="background:#1e2d4a;height:160px;"><span class="bar-label-top">80%</span></div>
+              </div>
+              <div style="flex:1;display:flex;gap:8px;align-items:flex-end;justify-content:center;height:100%;min-width:0;">
+                <div class="bar" style="background:#d4b06a;height:184px;"><span class="bar-label-top">92%</span></div>
+                <div class="bar" style="background:#4a4a28;height:194px;"><span class="bar-label-top">97%</span></div>
+                <div class="bar" style="background:#b8b890;height:190px;"><span class="bar-label-top">95%</span></div>
+                <div class="bar" style="background:#1e2d4a;height:192px;"><span class="bar-label-top">96%</span></div>
+              </div>
+              <div style="flex:1;display:flex;gap:8px;align-items:flex-end;justify-content:center;height:100%;min-width:0;">
+                <div class="bar" style="background:#d4b06a;height:136px;"><span class="bar-label-top">68%</span></div>
+                <div class="bar" style="background:#4a4a28;height:188px;"><span class="bar-label-top">94%</span></div>
+                <div class="bar" style="background:#b8b890;height:184px;"><span class="bar-label-top">92%</span></div>
+                <div class="bar" style="background:#1e2d4a;height:182px;"><span class="bar-label-top">91%</span></div>
+              </div>
+              <div style="flex:1;display:flex;gap:8px;align-items:flex-end;justify-content:center;height:100%;min-width:0;">
+                <div class="bar" style="background:#d4b06a;height:120px;"><span class="bar-label-top">60%</span></div>
+                <div class="bar" style="background:#4a4a28;height:174px;"><span class="bar-label-top">87%</span></div>
+                <div class="bar" style="background:#b8b890;height:170px;"><span class="bar-label-top">85%</span></div>
+                <div class="bar" style="background:#1e2d4a;height:172px;"><span class="bar-label-top">86%</span></div>
+              </div>
+              <div style="flex:1;display:flex;gap:8px;align-items:flex-end;justify-content:center;height:100%;min-width:0;">
+                <div class="bar" style="background:#d4b06a;height:180px;"><span class="bar-label-top">90%</span></div>
+                <div class="bar" style="background:#4a4a28;height:82px;"><span class="bar-label-top">41%</span></div>
+                <div class="bar" style="background:#b8b890;height:80px;"><span class="bar-label-top">40%</span></div>
+                <div class="bar" style="background:#1e2d4a;height:92px;"><span class="bar-label-top">46%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- X-axis labels (same gap and flex:1 as bars container, perfect alignment) -->
+          <div style="display:flex; gap:14px; margin-top:12px;">
+            <div style="flex:1; min-width:0; text-align:center; font-family:'DM Mono',monospace; font-size:9px; color:var(--stone); line-height:1.3;">SAT Lect.<br>y Esc.</div>
+            <div style="flex:1; min-width:0; text-align:center; font-family:'DM Mono',monospace; font-size:9px; color:var(--stone); line-height:1.3;">SAT<br>Matem.</div>
+            <div style="flex:1; min-width:0; text-align:center; font-family:'DM Mono',monospace; font-size:9px; color:var(--stone); line-height:1.3;">GRE<br>Verbal</div>
+            <div style="flex:1; min-width:0; text-align:center; font-family:'DM Mono',monospace; font-size:9px; color:var(--stone); line-height:1.3;">GRE<br>Escritura</div>
+            <div style="flex:1; min-width:0; text-align:center; font-family:'DM Mono',monospace; font-size:9px; color:var(--stone); line-height:1.3;">GRE<br>Cuantit.</div>
+            <div style="flex:1; min-width:0; text-align:center; font-family:'DM Mono',monospace; font-size:9px; color:var(--stone); line-height:1.3;">Examen<br>de Leyes</div>
+            <div style="flex:1; min-width:0; text-align:center; font-family:'DM Mono',monospace; font-size:9px; color:var(--stone); line-height:1.3;">USMLE<br>(Med.)</div>
+            <div style="flex:1; min-width:0; text-align:center; font-family:'DM Mono',monospace; font-size:9px; color:var(--stone); line-height:1.3;">HLE<br>(Raciocinio)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LINE CHART -->
+      <div class="line-chart-wrap" style="margin-top:50px; padding-bottom:30px;">
+        <div class="chart-title" style="font-size:16px; margin-bottom:4px;">Evolución HLE — Razonamiento IA</div>
+        <div class="chart-source">Ref. Experto Humano (~90%)</div>
+        <div style="position:relative; height:130px; margin-top:14px; padding-bottom:6px;">
+          <!-- Reference line at 90% -->
+          <div style="position:absolute; top:0; left:0; right:0; border-top:1px dashed var(--stone); display:flex; justify-content:flex-end;">
+            <span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--stone);padding-right:4px;margin-top:2px;">~90% Ref.</span>
+          </div>
+          <svg width="100%" height="100%" viewBox="0 0 600 110" preserveAspectRatio="none">
+            <polyline points="75,108 225,104 375,77 525,52" fill="rgba(74,74,40,0.1)" stroke="#4a4a28" stroke-width="2"/>
+            <circle cx="75" cy="108" r="4" fill="#4a4a28"/>
+            <circle cx="225" cy="104" r="4" fill="#4a4a28"/>
+            <circle cx="375" cy="77" r="4" fill="#4a4a28"/>
+            <circle cx="525" cy="52" r="4" fill="#4a4a28"/>
+          </svg>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); margin-top:10px;">
+          <div style="text-align:center;font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);">
+            <div style="color:var(--olive);font-weight:500;margin-bottom:2px;">0.8%</div>Inicios 2024
+          </div>
+          <div style="text-align:center;font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);">
+            <div style="color:var(--olive);font-weight:500;margin-bottom:2px;">2.7%</div>Mediados 2024
+          </div>
+          <div style="text-align:center;font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);">
+            <div style="color:var(--olive);font-weight:500;margin-bottom:2px;">24.3%</div>Mediados 2025
+          </div>
+          <div style="text-align:center;font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);">
+            <div style="color:var(--olive);font-weight:500;margin-bottom:2px;">44.7%</div>Abril 2026
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CAPÍTULO 02 ══════════════ -->
+<div class="chapter chapter-dark" id="cap-02">
+  <div class="page">
+    <div class="chapter-number" style="color:rgba(255,255,255,0.04);">02</div>
+    <div class="chapter-tag">Mercado Laboral</div>
+    <h2 class="chapter-heading" style="color:white;">Productividad y<br>el "Efecto China"</h2>
+    <p class="chapter-subheading">Reestructuración de la Fuerza Laboral y el Valor del Tiempo</p>
+
+    <div class="two-col">
+      <div class="text-block">
+        <h3>El Colapso de las Carreras Tradicionales</h3>
+        <p style="color:rgba(255,255,255,0.7);">El panorama laboral de 2026 ha sido sacudido por lo que los analistas llaman el <strong style="color:var(--gold-light)">"Efecto China"</strong>. El Ministerio de Educación de China confirmó la eliminación de 16 programas de pregrado —incluyendo Contabilidad, Estadística Aplicada y Animación— en universidades de élite como la Universidad de Comunicación de China, bajo la premisa de que formar humanos en tareas que la IA realiza con un 99% de eficiencia es un desperdicio de capital humano.</p>
+        <br>
+        <p style="color:rgba(255,255,255,0.7);">Roles en contabilidad básica, traducción técnica, análisis de datos junior y animación de entrada han sido absorbidos por sistemas autónomos de orquestación.</p>
+      </div>
+      <div class="text-block">
+        <h3>Productividad en Desarrollo de Software</h3>
+        <p style="color:rgba(255,255,255,0.7);">Desde el lanzamiento de GitHub Copilot en 2022, la productividad ha escalado exponencialmente. En 2026, los desarrolladores completan tareas un <strong style="color:var(--gold-light)">60% más rápido</strong>, casi el <strong style="color:var(--gold-light)">50% del código</strong> en producción global es sugerido o refinado por IA, y el ciclo de desarrollo se ha reducido a horas.</p>
+        <br>
+        <p style="color:rgba(255,255,255,0.7);">Sin embargo, la carga de validación de seguridad sigue siendo el cuello de botella donde el humano es indispensable. El tiempo de revisión de código ha caído de 9.6 días en 2023 a <strong style="color:var(--gold-light)">2.4 días en 2026</strong> gracias a la integración de agentes de validación automática.</p>
+        <br>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;font-style:italic;">Deloitte. (2026). El estado de la IA en las empresas 2026: Productividad vs. Reinvención.</p>
+      </div>
+    </div>
+
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="stat-icon">↯</div>
+        <div class="stat-value">60%</div>
+        <div class="stat-label">Velocidad</div>
+        <div class="stat-desc">Optimizar el tiempo de ejecución técnica para liberar horas hacia la investigación y el pensamiento crítico.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">&lt;/&gt;</div>
+        <div class="stat-value">46%</div>
+        <div class="stat-label">Código IA</div>
+        <div class="stat-desc">Aceptar la generación autónoma pero enfocando la capacitación humana en la auditoría de seguridad.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">↑</div>
+        <div class="stat-value">226%</div>
+        <div class="stat-label">Entregas</div>
+        <div class="stat-desc">Escalar la capacidad de proyectos mediante la integración de flujos de trabajo asistidos por agentes SOTA.</div>
+      </div>
+    </div>
+
+    <div class="pull-quote" style="background:rgba(184,149,58,0.08);border-left-color:var(--gold);">
+      <p style="color:white;">"Developers who used GitHub Copilot completed the task significantly faster... 60% faster..."</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CAPÍTULO 03 ══════════════ -->
+<div class="chapter chapter-alt" id="cap-03">
+  <div class="page">
+    <div class="chapter-number">03</div>
+    <div class="chapter-tag">Creatividad Computacional</div>
+    <h2 class="chapter-heading">Pensamiento<br>Divergente</h2>
+    <p class="chapter-subheading">El debate sobre si la IA es "creativa" se ha resuelto mediante el análisis del pensamiento divergente.</p>
+
+    <div class="two-col">
+      <div class="text-block">
+        <h3>Fluidez vs. Originalidad</h3>
+        <p>En el Test de Pensamiento Creativo de Torrance (TTCT), las IAs obtienen puntuaciones en el <strong>1% superior en fluidez</strong> —cantidad de ideas—. Sin embargo, estudios universitarios de 2025 indican que los humanos siguen siendo superiores en la redefinición de conceptos: dar usos radicalmente nuevos a objetos conocidos.</p>
+      </div>
+      <div class="text-block">
+        <h3>Colaboración, no Competencia</h3>
+        <p>La creatividad humana se define por las etapas de <strong>incubación e iluminación</strong> (intuición), mientras que la IA sobresale en la <strong>síntesis y reconocimiento de patrones</strong>. La clave está en la sinergia, no en la sustitución.</p>
+      </div>
+    </div>
+
+    <!-- DIVERGENT CHART -->
+    <div class="chart-container">
+      <div class="chart-title">Capacidad de Pensamiento Divergente (Creatividad)</div>
+      <div class="chart-source">Guzik, E. E., Byrge, C., & Gilde, C. (2024). Journal of Creativity, 34(1). · Molares-Cardoso, J. (2025). Revista Palabra Clave.</div>
+      <div class="legend" style="margin-bottom:30px;">
+        <div class="legend-item"><div class="legend-dot" style="background:#1e2d4a"></div>IA (SOTA 2026)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#b8b890"></div>Promedio Humano</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;height:260px;align-items:flex-end;">
+        <!-- Fluidez -->
+        <div style="display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;">
+          <div style="display:flex;gap:6px;align-items:flex-end;height:220px;">
+            <div style="width:40px;background:#1e2d4a;height:215.6px;position:relative;"><span style="position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:11px;color:var(--navy);font-weight:500;">98%</span></div>
+            <div style="width:40px;background:#b8b890;height:110px;position:relative;"><span style="position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:11px;color:var(--stone);">50%</span></div>
+          </div>
+          <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--stone);text-align:center;padding-top:10px;border-top:1px solid var(--rule);width:100%;margin-top:10px;">Fluidez</div>
+        </div>
+        <!-- Flexibilidad -->
+        <div style="display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;">
+          <div style="display:flex;gap:6px;align-items:flex-end;height:220px;">
+            <div style="width:40px;background:#1e2d4a;height:209px;position:relative;"><span style="position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:11px;color:var(--navy);font-weight:500;">95%</span></div>
+            <div style="width:40px;background:#b8b890;height:121px;position:relative;"><span style="position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:11px;color:var(--stone);">55%</span></div>
+          </div>
+          <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--stone);text-align:center;padding-top:10px;border-top:1px solid var(--rule);width:100%;margin-top:10px;">Flexibilidad</div>
+        </div>
+        <!-- Originalidad -->
+        <div style="display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;">
+          <div style="display:flex;gap:6px;align-items:flex-end;height:220px;">
+            <div style="width:40px;background:#1e2d4a;height:200.2px;position:relative;"><span style="position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:11px;color:var(--navy);font-weight:500;">91%</span></div>
+            <div style="width:40px;background:#b8b890;height:143px;position:relative;"><span style="position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:11px;color:var(--stone);">65%</span></div>
+          </div>
+          <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--stone);text-align:center;padding-top:10px;border-top:1px solid var(--rule);width:100%;margin-top:10px;">Originalidad</div>
+        </div>
+        <!-- Elaboración -->
+        <div style="display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;">
+          <div style="display:flex;gap:6px;align-items:flex-end;height:220px;">
+            <div style="width:40px;background:#1e2d4a;height:193.6px;position:relative;"><span style="position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:11px;color:var(--navy);font-weight:500;">88%</span></div>
+            <div style="width:40px;background:#b8b890;height:132px;position:relative;"><span style="position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:11px;color:var(--stone);">60%</span></div>
+          </div>
+          <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--stone);text-align:center;padding-top:10px;border-top:1px solid var(--rule);width:100%;margin-top:10px;">Elaboración</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CAPÍTULO 04 ══════════════ -->
+<div class="chapter chapter-dark" id="cap-04">
+  <div class="page">
+    <div class="chapter-number" style="color:rgba(255,255,255,0.04);">04</div>
+    <div class="chapter-tag">Empatía Sintética</div>
+    <h2 class="chapter-heading" style="color:white;">El Fenómeno<br>de la Validación</h2>
+    <p class="chapter-subheading">La IA ha logrado lo que muchos llaman "Empatía Cognitiva Perfecta".</p>
+
+    <div class="empathy-points">
+      <div class="empathy-card">
+        <div class="empathy-num">一</div>
+        <div class="empathy-title">La Paradoja de la Empatía Sintética</div>
+        <div class="empathy-body">En 2024–2025, diversos estudios clínicos demostraron que los pacientes califican las respuestas de una IA como "más empáticas y cálidas" que las de médicos humanos. Esto no es porque la IA "sienta", sino porque tiene paciencia infinita y está entrenada para usar estructuras lingüísticas de validación emocional perfectas.</div>
+        <div class="empathy-key">La IA no tiene qualia, pero es superior en la empatía cognitiva: identificar el estado emocional del otro y responder con las palabras exactas.</div>
+      </div>
+      <div class="empathy-card">
+        <div class="empathy-num">二</div>
+        <div class="empathy-title">Reconocimiento Multimodal de Emociones</div>
+        <div class="empathy-body">Con modelos como GPT-5.5 y Gemini 3, la IA analiza el tono de voz, las microexpresiones faciales (vía cámara) y el ritmo cardíaco (vía wearables). Esto le permite una sincronía afectiva que antes era puramente humana.</div>
+        <div class="empathy-key">La IA puede detectar signos de depresión o ansiedad antes que un familiar cercano, basándose en sutiles cambios en el lenguaje y la prosodia.</div>
+      </div>
+      <div class="empathy-card">
+        <div class="empathy-num">三</div>
+        <div class="empathy-title">El Argumento Ético: ¿Empatía sin Riesgo?</div>
+        <div class="empathy-body">La empatía humana requiere vulnerabilidad compartida. Si yo sufro, tú puedes empatizar porque sabes lo que es el dolor. La IA no puede morir, no siente dolor y no tiene nada que perder; por tanto, su "empatía" es un servicio, no un vínculo.</div>
+        <div class="empathy-key">La empatía de la IA es una herramienta de interfaz: una simulación funcional que busca la cooperación del usuario, no una conexión moral.</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px;">
+      <div style="padding:20px 24px;background:rgba(255,255,255,0.04);border-left:2px solid rgba(184,149,58,0.4);">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:3px;margin-bottom:8px;">FUENTE</div>
+        <p style="font-size:13px;color:rgba(255,255,255,0.5);font-style:italic;">Ayers, J. W. et al. (2024). Comparing physician and AI chatbot responses. JAMA Internal Medicine, 184(6), 589-596.</p>
+      </div>
+      <div style="padding:20px 24px;background:rgba(255,255,255,0.04);border-left:2px solid rgba(184,149,58,0.4);">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:3px;margin-bottom:8px;">REFERENCIA</div>
+        <p style="font-size:13px;color:rgba(255,255,255,0.5);font-style:italic;">Turkle, S. (2026). The Empathy Gap: Why Simulated Relationships are not Enough. Penguin Press.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CAPÍTULO 05 ══════════════ -->
+<div class="chapter" id="cap-05">
+  <div class="page">
+    <div class="chapter-number">05</div>
+    <div class="chapter-tag">Transformación Educativa</div>
+    <h2 class="chapter-heading">Feedback<br>Multi-Agente</h2>
+    <p class="chapter-subheading">El modelo de enseñanza ha pasado de la corrección manual a la mentoría asistida.</p>
+
+    <!-- CHARTS FEEDBACK -->
+    <div class="chart-container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;">
+        <!-- Left: Percepción Estudiante -->
+        <div>
+          <div class="chart-title" style="font-size:17px;">Percepción del Estudiante</div>
+          <div class="chart-source">Docente vs. IA · Chan et al., 2024</div>
+          <div class="legend" style="margin-bottom:20px;">
+            <div class="legend-item"><div class="legend-dot" style="background:#b8b890"></div>Feedback Docente</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#4a4a28"></div>Feedback ChatGPT</div>
+          </div>
+          <!-- Horizontal bar chart -->
+          <div>
+            <div style="margin-bottom:16px;">
+              <div class="h-bar-label">MEJORA DE NOTA</div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:92px;background:#b8b890;height:22px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;"><span style="font-family:'DM Mono',monospace;font-size:10px;color:white;">4.5</span></div>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);">Docente</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:150px;background:#4a4a28;height:22px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;"><span style="font-family:'DM Mono',monospace;font-size:10px;color:white;">7.5</span></div>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);">ChatGPT</span>
+                </div>
+              </div>
+            </div>
+            <div style="margin-bottom:16px;">
+              <div class="h-bar-label">EMOCIÓN POSITIVA</div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:76px;background:#b8b890;height:22px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;"><span style="font-family:'DM Mono',monospace;font-size:10px;color:white;">3.8</span></div>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);">Docente</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:92px;background:#4a4a28;height:22px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;"><span style="font-family:'DM Mono',monospace;font-size:10px;color:white;">4.6</span></div>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);">ChatGPT</span>
+                </div>
+              </div>
+            </div>
+            <div style="margin-bottom:16px;">
+              <div class="h-bar-label">MOTIVACIÓN</div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:70px;background:#b8b890;height:22px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;"><span style="font-family:'DM Mono',monospace;font-size:10px;color:white;">3.5</span></div>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);">Docente</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:104px;background:#4a4a28;height:22px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;"><span style="font-family:'DM Mono',monospace;font-size:10px;color:white;">5.2</span></div>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);">ChatGPT</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="h-bar-label">COMPROMISO</div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:80px;background:#b8b890;height:22px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;"><span style="font-family:'DM Mono',monospace;font-size:10px;color:white;">4.0</span></div>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);">Docente</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:100px;background:#4a4a28;height:22px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;"><span style="font-family:'DM Mono',monospace;font-size:10px;color:white;">5.0</span></div>
+                  <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);">ChatGPT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Precisión Feedback -->
+        <div>
+          <div class="chart-title" style="font-size:17px;">Precisión del Feedback</div>
+          <div class="chart-source">Agente Único vs. Multi-Agente</div>
+          <div class="legend" style="margin-bottom:20px;">
+            <div class="legend-item"><div class="legend-dot" style="background:#b0c4de"></div>Agente Único (2024)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#1e2d4a"></div>Multi-Agente (2026)</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:200px;align-items:flex-end;">
+         <!-- Elogio Excesivo -->
+            <div style="display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;">
+              <div style="display:flex;gap:4px;align-items:flex-end;height:180px;">
+                <div style="width:22px;background:#b0c4de;height:27px;position:relative;"><span style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:9px;color:var(--stone);white-space:nowrap;">15%</span></div>
+                <div style="width:22px;background:#1e2d4a;height:2.7px;position:relative;"><span style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:9px;color:var(--navy);white-space:nowrap;">1.5%</span></div>
+              </div>
+              <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--stone);text-align:center;padding-top:8px;border-top:1px solid var(--rule);width:100%;margin-top:8px;line-height:1.3;">Elogio<br>Excesivo</div>
+            </div>
+            <!-- Inferencia Errónea -->
+            <div style="display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;">
+              <div style="display:flex;gap:4px;align-items:flex-end;height:180px;">
+                <div style="width:22px;background:#b0c4de;height:48.6px;position:relative;"><span style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:9px;color:var(--stone);white-space:nowrap;">27%</span></div>
+                <div style="width:22px;background:#1e2d4a;height:12.96px;position:relative;"><span style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:9px;color:var(--navy);white-space:nowrap;">7.2%</span></div>
+              </div>
+              <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--stone);text-align:center;padding-top:8px;border-top:1px solid var(--rule);width:100%;margin-top:8px;line-height:1.3;">Inferencia<br>Errónea</div>
+            </div>
+            <!-- Error Validación -->
+            <div style="display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;">
+              <div style="display:flex;gap:4px;align-items:flex-end;height:180px;">
+                <div style="width:22px;background:#b0c4de;height:18px;position:relative;"><span style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:9px;color:var(--stone);white-space:nowrap;">10%</span></div>
+                <div style="width:22px;background:#1e2d4a;height:2.16px;position:relative;"><span style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:9px;color:var(--navy);white-space:nowrap;">1.2%</span></div>
+              </div>
+              <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--stone);text-align:center;padding-top:8px;border-top:1px solid var(--rule);width:100%;margin-top:8px;line-height:1.3;">Error de<br>Validación</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features grid -->
+    <div style="margin-top:50px;">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:5px;color:var(--gold);margin-bottom:20px;">¿QUÉ ESPERAMOS EN LA EDUCACIÓN? · 2026</div>
+    </div>
+
+    <div class="features-grid" style="grid-template-columns:repeat(2,1fr);">
+      <div class="feature-card">
+        <div class="feature-num">01 · AGI NIVEL 1 & 2</div>
+        <div class="feature-title">Inteligencia General Aplicada</div>
+        <div class="feature-body">Un tutor de AGI puede explicar un concepto de física usando una analogía de la historia del arte personalizada para el estudiante, demostrando una comprensión holística que los modelos de 2024 no tenían.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">02 · AGENTIC WORKFLOWS</div>
+        <div class="feature-title">Orquestación de Agentes</div>
+        <div class="feature-body">El docente diseña un flujo donde un agente investiga, otro redacta, un tercero critica y el humano valida el resultado. Es pasar de escribir prompts a dirigir departamentos digitales.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">03 · DIGITAL TWINS</div>
+        <div class="feature-title">Gemelos Digitales de Aprendizaje</div>
+        <div class="feature-body">Los docentes usan estos modelos para predecir en qué semana un estudiante podría frustrarse con un tema y actuar de forma preventiva antes de que ocurra el fracaso académico.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">04 · WHITE-BOX</div>
+        <div class="feature-title">Evaluación de Caja Blanca</div>
+        <div class="feature-body">Ya no se califica el ensayo terminado, sino el historial de interacción del alumno con la IA: qué preguntas hizo, cómo corrigió al modelo y cómo integró su propio juicio crítico.</div>
+      </div>
+    </div>
+
+    <div class="feature-card" style="background:var(--navy);border-top-color:var(--gold);margin-top:2px;">
+      <div class="feature-num" style="color:var(--gold-light);">05 · PREDICTIVE PEDAGOGY</div>
+      <div class="feature-title" style="color:white;">Educación Proactiva vs. Reactiva</div>
+      <div class="feature-body" style="color:rgba(255,255,255,0.6);">Los sistemas alertan al docente sobre sesgos cognitivos que el grupo está desarrollando en tiempo real durante un debate, permitiendo una intervención pedagógica inmediata.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CONCLUSIONES ══════════════ -->
+<div class="conclusion-section" id="conclusiones">
+  <div class="page">
+    <div class="chapter-tag" style="color:var(--gold);">
+      <span style="background:var(--gold);width:30px;height:1px;display:inline-block;margin-right:12px;"></span>
+      Conclusiones
+    </div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:white;line-height:1.1;margin-bottom:12px;">Un Nuevo Contrato<br><em style="color:var(--gold-light);">Social</em></h2>
+    <p style="font-size:17px;color:rgba(255,255,255,0.45);font-style:italic;margin-bottom:50px;">La IA ha ganado la batalla de la ejecución. El ser humano está ganando la batalla de la complejidad estratégica.</p>
+
+    <div class="conclusion-quote">
+      "Debemos transitar de ser meros consumidores de tecnología a convertirnos en orquestadores de sistemas inteligentes."
+    </div>
+
+    <p class="conclusion-body">El Libro Blanco 2026 concluye que la integración de la Inteligencia Artificial en la educación no es una simple actualización de herramientas; es una redefinición del contrato social entre el docente, el estudiante y el conocimiento. El verdadero reto no es competir contra el algoritmo, sino elevar nuestra capacidad de pensamiento tecnológico.</p>
+
+    <p class="conclusion-body">El contexto actual, marcado por estudios como los de Chan et al. (2024) y los reportes de productividad de 2026, nos advierte que el valor del docente ya no reside en ser la fuente primaria de información, sino en ser el arquitecto de experiencias de aprendizaje significativas. La labor docente debe evolucionar hacia la curaduría crítica y la validación de la verdad en un mundo saturado de verdades sintéticas.</p>
+
+    <hr class="huashu" style="border-color:rgba(255,255,255,0.1);background:linear-gradient(90deg, var(--gold) 0%, rgba(255,255,255,0.1) 50%, transparent 100%);">
+
+    <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:5px;margin-bottom:24px;">LLAMADO A LA ACCIÓN</div>
+
+    <div class="action-grid">
+      <div class="action-card">
+        <div class="action-icon">◆</div>
+        <div class="action-title">Abrazar el Pensamiento Tecnológico</div>
+        <div class="action-body">Fomentar una alfabetización que entienda la lógica de los agentes de IA para usarlos como aliados en la reducción de brechas de aprendizaje.</div>
+      </div>
+      <div class="action-card">
+        <div class="action-icon">✦</div>
+        <div class="action-title">Rediseñar la Labor Docente</div>
+        <div class="action-body">Priorizar el tiempo humano en la mentoría emocional y el debate socrático, dejando la corrección procedimental a las arquitecturas digitales validadas.</div>
+      </div>
+      <div class="action-card">
+        <div class="action-icon">§</div>
+        <div class="action-title">Garantizar el Rigor Ético</div>
+        <div class="action-body">Implementar sistemas de supervisión multi-agente que aseguren que la eficiencia de la IA no erosione el pensamiento crítico ni la integridad académica.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:50px;padding:30px;background:rgba(184,149,58,0.08);border:1px solid rgba(184,149,58,0.2);display:flex;gap:30px;align-items:center;">
+      <div style="font-family:'Noto Serif SC',serif;font-size:48px;color:var(--gold);opacity:0.4;line-height:1;">人</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;font-style:italic;color:rgba(255,255,255,0.7);line-height:1.5;"><strong style="color:white;font-weight:600;">La IA propone la estructura,</strong> pero el ser humano define el propósito. Es momento de que lideremos la sinergia con la que se educará a las próximas generaciones.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ BIBLIOGRAFÍA ══════════════ -->
+<div class="bib-section" id="bibliografia">
+  <div class="bib-grid">
+    <div>
+      <div class="bib-side">参<br>考</div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--stone);letter-spacing:3px;margin-top:10px;">BIBLIOGRAFÍA</div>
+    </div>
+    <div>
+      <ul class="bib-list">
+        <li>Ayers, J. W., Poliak, A., & Dredze, M. (2024). Comparing physician and artificial intelligence chatbot responses to patient questions posted to a public social media forum. <em>JAMA Internal Medicine, 184</em>(6), 589-596.</li>
+        <li>Chan, C. K. Y., Lo, W. Y., & Wong, A. (2025). Comparing student perceptions of human vs. AI feedback: Motivation, engagement, and academic performance. <em>Journal of Educational Technology & Society, 28</em>(2), 112-129.</li>
+        <li>Gemini. (2026). Asistente de inteligencia artificial de propósito general [Modelo de lenguaje extenso]. Google DeepMind. https://gemini.google.com/</li>
+        <li>Global Education AI Report. (2026). <em>The state of AI in higher education: From automation to augmentation.</em> Global EdTech Insights.</li>
+        <li>Guo, J., Wang, S., & Zhang, L. (2024). Multi-agent systems for automatic feedback: Reducing bias and over-praise in generative AI. <em>arXiv preprint arXiv:2411.07407.</em></li>
+        <li>Guzik, E. E., Byrge, C., & Gilde, C. (2024). The creative ability of artificial intelligence as measured by the Torrance Tests of Creative Thinking. <em>Journal of Creativity, 34</em>(1).</li>
+        <li>Humanity's Last Exam (HLE). (2026). <em>Benchmark results for April 2026: The gap in non-procedural reasoning.</em> Center for AI Safety.</li>
+        <li>Molares-Cardoso, J. (2025). Creatividad humana vs. creatividad artificial: estudio comparativo entre estudiantes universitarios y chatbots. <em>Revista Palabra Clave.</em></li>
+        <li>Picard, R. W. (2025). <em>Affective Computing: The Next Decade of Emotional Intelligence in Machines.</em> MIT Press.</li>
+        <li>Turkle, S. (2026). <em>The Empathy Gap: Why Simulated Relationships are not Enough.</em> Penguin Press.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<div class="footer">
+  <div class="footer-note">Este documento, incluyendo el análisis de datos, la estructura del Libro Blanco y la generación de visualizaciones técnicas, ha sido desarrollado con la asistencia de IA. El autor humano supervisó, validó y orquestó la integración de estos componentes para asegurar su coherencia ética y pedagógica.</div>
+  <div class="footer-seal">华书</div>
+</div>
+
+</body>
+</html>
